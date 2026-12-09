@@ -32,13 +32,13 @@ function Team() {
           <p>Playing basketball is his zen.</p>
           <p>
             Connect on
-            <a href="#" className="none">
+            <a href="https://zerodha.com/" className="none">
               Homepage
             </a>
-            <a href="#" className="none">
+            <a href="https://tradingqna.com/" className="none">
               / TradingQnA
             </a>
-            <a href="#" className="none">
+            <a href="https://x.com/" className="none">
               / Twitter
             </a>
           </p>

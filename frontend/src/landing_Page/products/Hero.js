@@ -10,7 +10,7 @@ function Hero() {
         </h3>
         <p>
           Check out our &nbsp;
-          <a href="#" className="none">
+          <a href="https://zerodha.com/products/" className="none">
             investment offerings &nbsp;
             <i className="fa-solid fa-arrow-right-long"></i>
           </a>
