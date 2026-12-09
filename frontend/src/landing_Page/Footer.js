@@ -1,5 +1,7 @@
+
 import React from "react";
 import "./nav.css";
+
 function Footer() {
   return (
     <footer style={{ backgroundColor: "rgb(250, 250, 250)" }}>
@@ -8,7 +10,7 @@ function Footer() {
           <div className="col">
             <img
               src="media/images/logo.svg"
-              alt="image of logo"
+              alt="Zerodha logo"
               style={{ width: "50%" }}
             ></img>
             <p>&copy; 2010 - 2025, Zerodha Broking Ltd. All rights reserved.</p>
@@ -16,109 +18,68 @@ function Footer() {
 
           <div className="col">
             <p>Account</p>
-            <a href="" className="none text-muted">
-              Open demat account
-            </a>
-            <br></br>
-            <a href="" className="none text-muted">
-              Minor demat account
-            </a>
-            <br></br>
-            <a href="" className="none text-muted">
-              NRI demat account
-            </a>
-            <br></br>
-            <a href="" className="none text-muted">
-              Commodity
-            </a>
-            <br></br>
-            <a href="" className="none text-muted">
-              Dematerialisation
-            </a>
-            <br></br>
-            <a href="" className="none text-muted">
-              Fund transfer
-            </a>
-            <br></br>
-            <a href="" className="none text-muted">
-              MTF
-            </a>
-            <br></br>
-            <a href="" className="none text-muted">
-              Referral program
-            </a>
-            <br></br>
+            {[
+              "Open demat account",
+              "Minor demat account",
+              "NRI demat account",
+              "Commodity",
+              "Dematerialisation",
+              "Fund transfer",
+              "MTF",
+              "Referral program",
+            ].map((item) => (
+              <React.Fragment key={item}>
+                <a href="https://support.zerodha.com/" className="none text-muted">
+                  {item}
+                </a>
+                <br />
+              </React.Fragment>
+            ))}
           </div>
 
           <div className="col">
             <p>Company</p>
-            <a href="" className="none text-muted">
-              About
-            </a>
-            <br></br>
-            <a href="" className="none text-muted">
-              Philosophy
-            </a>
-            <br></br>
-            <a href="" className="none text-muted">
-              Press & media
-            </a>
-            <br></br>
-            <a href="" className="none text-muted">
-              Careers
-            </a>
-            <br></br>
-            <a href="" className="none text-muted">
-              Zerodha Cares (CSR)
-            </a>
-            <br></br>
-            <a href="" className="none text-muted">
-              Zerodha.tech
-            </a>
-            <br></br>
-            <a href="" className="none text-muted">
-              Open source
-            </a>
-            <br></br>
+            {[
+              "About",
+              "Philosophy",
+              "Press & media",
+              "Careers",
+              "Zerodha Cares (CSR)",
+              "Zerodha.tech",
+              "Open source",
+            ].map((item) => (
+              <React.Fragment key={item}>
+                <a href="https://support.zerodha.com/" className="none text-muted">
+                  {item}
+                </a>
+                <br />
+              </React.Fragment>
+            ))}
           </div>
 
           <div className="col">
             <p>Support</p>
-            <a href="" className="none text-muted">
-              Contact us
-            </a>
-            <br></br>
-            <a href="" className="none text-muted">
-              Support portal
-            </a>
-            <br></br>
-            <a href="" className="none text-muted">
-              How to file a complaint?
-            </a>
-            <br></br>
-            <a href="" className="none text-muted">
-              Status of your complaints
-            </a>
-            <br></br>
-            <a href="" className="none text-muted">
-              Bulletin
-            </a>
-            <br></br>
-            <a href="" className="none text-muted">
-              Circular
-            </a>
-            <br></br>
-            <a href="" className="none text-muted">
-              Z-Connect blog
-            </a>
-            <br></br>
-            <a href="" className="none text-muted">
-              Downloads
-            </a>
-            <br></br>
+            {[
+              "Contact us",
+              "Support portal",
+              "How to file a complaint?",
+              "Status of your complaints",
+              "Bulletin",
+              "Circular",
+              "Z-Connect blog",
+              "Downloads",
+            ].map((item) => (
+              <React.Fragment key={item}>
+                <a href="https://support.zerodha.com/" className="none text-muted">
+                  {item}
+                </a>
+                <br />
+              </React.Fragment>
+            ))}
           </div>
         </div>
-        <div className=" mt-5 text-muted" >
+
+        <div className="mt-5 text-muted">
           <p>
             Zerodha Broking Ltd.: Member of NSE, BSE​ &​ MCX – SEBI Registration
             no.: INZ000031633 CDSL/NSDL: Depository services through Zerodha
@@ -152,11 +113,11 @@ function Footer() {
             Investor, if you are subscribing to an IPO, there is no need to
             issue a cheque. Please write the Bank account number and sign the
             IPO application form to authorize your bank to make payment in case
-            of allotment. In case of non allotment the funds will remain in your
-            bank account. As a business we don't give stock tips, and have not
-            authorized anyone to trade on behalf of others. If you find anyone
-            claiming to be part of Zerodha and offering such services, please
-            create a ticket here.
+            of allotment. In case of non allotment the funds will remain in
+            your bank account. As a business we don't give stock tips, and have
+            not authorized anyone to trade on behalf of others. If you find
+            anyone claiming to be part of Zerodha and offering such services,
+            please create a ticket here.
           </p>
         </div>
       </div>
