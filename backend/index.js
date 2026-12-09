@@ -107,6 +107,16 @@ app.use("/allholdings", require("./routes/holdings"));
 app.use("/auth/google", require("./routes/googleAuths"));
 app.use("/", require("./routes/auth"));
 
+app.get("/", (req, res) => {
+  res.status(200).json({
+    status: "success",
+    message: "ZerodhaClone backend server is live and running!",
+  });
+});
+
+
 app.listen(PORT, () => {
   console.log(`Server started at port ${PORT}`);
 });
+
+
