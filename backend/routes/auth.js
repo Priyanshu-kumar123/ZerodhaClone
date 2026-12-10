@@ -2,7 +2,9 @@ const express = require("express");
 const router = express.Router();
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
+const crypto = require("crypto");
 const UserModel = require("../models/UserModel");
+const { sendPasswordResetEmail } = require("../utils/mailer");
 
 const isProduction = process.env.NODE_ENV === "production";
 const authCookieOptions = {
@@ -58,6 +60,96 @@ router
     } catch (err) {
       console.error(err);
       res.status(500).json({ message: "Error logging in" });
+    }
+  })
+  .post("/forgot-password", async (req, res) => {
+    const email = req.body.email?.trim().toLowerCase();
+    if (!email) {
+      return res.status(400).json({ message: "Email is required." });
+    }
+
+    if (!process.env.EMAIL_USER || !process.env.EMAIL_PASS) {
+      return res.status(503).json({
+        message: "Password reset email is not configured on the server.",
+      });
+    }
+    if (process.env.NODE_ENV === "production" && !process.env.FRONTEND_URL) {
+      return res.status(503).json({
+        message: "Password reset frontend URL is not configured on the server.",
+      });
+    }
+
+    try {
+      const user = await UserModel.findOne({ email });
+      if (user) {
+        const resetToken = crypto.randomBytes(32).toString("hex");
+        user.passwordResetToken = crypto
+          .createHash("sha256")
+          .update(resetToken)
+          .digest("hex");
+        user.passwordResetExpires = new Date(Date.now() + 15 * 60 * 1000);
+        await user.save();
+
+        const frontendUrl =
+          process.env.FRONTEND_URL || "http://localhost:3000";
+        const resetUrl = new URL("/reset-password", frontendUrl);
+        resetUrl.searchParams.set("token", resetToken);
+        resetUrl.searchParams.set("email", email);
+        await sendPasswordResetEmail(email, resetUrl.toString());
+      }
+
+      return res.json({
+        message:
+          "If an account exists for that email, a password reset link has been sent.",
+      });
+    } catch (err) {
+      console.error("Password reset request failed:", err);
+      return res.status(500).json({
+        message: "Unable to send a password reset email right now.",
+      });
+    }
+  })
+  .post("/reset-password", async (req, res) => {
+    const { email, token, password } = req.body;
+    if (!email || !token || !password) {
+      return res.status(400).json({
+        message: "Email, reset token, and new password are required.",
+      });
+    }
+    if (password.length < 8) {
+      return res.status(400).json({
+        message: "Password must be at least 8 characters long.",
+      });
+    }
+
+    try {
+      const hashedToken = crypto
+        .createHash("sha256")
+        .update(token)
+        .digest("hex");
+      const user = await UserModel.findOne({
+        email: email.trim().toLowerCase(),
+        passwordResetToken: hashedToken,
+        passwordResetExpires: { $gt: new Date() },
+      });
+
+      if (!user) {
+        return res.status(400).json({
+          message: "This password reset link is invalid or has expired.",
+        });
+      }
+
+      user.password = await bcrypt.hash(password, 10);
+      user.passwordResetToken = undefined;
+      user.passwordResetExpires = undefined;
+      await user.save();
+
+      return res.json({
+        message: "Password reset successfully. You can now sign in.",
+      });
+    } catch (err) {
+      console.error("Password reset failed:", err);
+      return res.status(500).json({ message: "Unable to reset password." });
     }
   })
   .post("/logout", (req, res) => {

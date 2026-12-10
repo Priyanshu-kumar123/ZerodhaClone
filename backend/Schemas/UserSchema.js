@@ -12,6 +12,12 @@ const UserSchema = new Schema({
   googleId: {
     type: String,
   },
+  passwordResetToken: {
+    type: String,
+  },
+  passwordResetExpires: {
+    type: Date,
+  },
   createdAt: {
     type: Date,
     default: Date.now,

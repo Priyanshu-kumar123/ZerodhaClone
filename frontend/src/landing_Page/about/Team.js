@@ -12,7 +12,7 @@ function Team() {
         <div className="col-6 P-3 ">
           <img
             src="media/images/nithinKamath.jpg"
-            alt="founder's Image"
+            alt="Nithin Kamath"
             style={{ borderRadius: "100%", width: "50%" }}
           ></img>
           <h4 className="p-1">Nithin Kamath</h4>

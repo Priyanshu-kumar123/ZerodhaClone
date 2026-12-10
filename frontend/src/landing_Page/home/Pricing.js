@@ -10,7 +10,7 @@ function Pricing() {
             We pioneered the concept of discount broking and price transparency
             in India. Flat fees and no hidden charges.
           </p>
-          <a href="" className="mx-5" style={{ textDecoration: "none" }}>
+          <a href="https://zerodha.com/charges/" className="mx-5" style={{ textDecoration: "none" }}>
             See pricing<i className="fa-solid fa-arrow-right-long"></i>
           </a>
         </div>

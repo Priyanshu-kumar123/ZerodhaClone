@@ -9,10 +9,7 @@ function Hero() {
     >
       <div className="p-5" id="supportWrapper">
         <h5 style={{ fontWeight: "lighter" }}>Support Portals</h5>
-        <a
-          href="https://support.zerodha.com/"
-          style={{ color: "white", fontWeight: "lighter" }}
-        >
+        <a href="#" style={{ color: "white", fontWeight: "lighter" }}>
           Track Tickets
         </a>
       </div>
@@ -38,12 +35,12 @@ function Hero() {
           <h1 style={{ fontWeight: "lighter" }}>Featured</h1>
           <ol>
             <li>
-              <a href="https://support.zerodha.com/" style={{ color: "white" }}>
+              <a href="#" style={{ color: "white" }}>
                 Current Takeovers and Dilisting
               </a>
             </li>
             <li>
-              <a href="https://support.zerodha.com/" style={{ color: "white" }}>
+              <a href="#" style={{ color: "white" }}>
                 Latest Intraday leverages
               </a>
             </li>

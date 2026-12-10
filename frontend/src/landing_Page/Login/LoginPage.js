@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { Link } from "react-router-dom";
 
 function Login() {
   const [formData, setFormData] = useState({
@@ -16,7 +17,6 @@ function Login() {
 
   const API_URL =
     process.env.REACT_APP_API_URL || "http://localhost:3002";
-  const FRONTEND_URL = process.env.REACT_APP_FRONTEND_URL;
   const DASHBOARD_URL =
     process.env.REACT_APP_DASHBOARD_URL || "http://localhost:3001";
 
@@ -96,6 +96,9 @@ function Login() {
           Login
         </button>
       </form>
+      <p className="mt-3 text-center">
+        <Link to="/forgot-password">Forgot password?</Link>
+      </p>
       <br></br>
 
       <h4 style={{ textAlign: "center" }}>

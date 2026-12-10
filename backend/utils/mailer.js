@@ -26,3 +26,12 @@ async function sendMail(to, subject, text) {
 }
 
 module.exports = sendMail;
+
+module.exports.sendPasswordResetEmail = async (to, resetUrl) => {
+  await transporter.sendMail({
+    from: `"Zerodha Clone" <${process.env.EMAIL_USER}>`,
+    to,
+    subject: "Reset your password",
+    text: `We received a request to reset your password. Open this link within 15 minutes:\n\n${resetUrl}\n\nIf you did not request this, you can ignore this email.`,
+  });
+};

@@ -11,6 +11,7 @@ function Hero() {
         <div className="col-4 P-5">
           <img
             src="media/images/pricingEquity.svg"
+            alt="Equity pricing"
             style={{ width: "200px" }}
           ></img>
           <h1 className="fs-4">Free equity delivery</h1>
@@ -23,6 +24,7 @@ function Hero() {
         <div className="col-4 P-5 ">
           <img
             src="media/images/intradayTrades.svg"
+            alt="Intraday and futures pricing"
             style={{ width: "200px" }}
           ></img>
           <h1 className="fs-4">Intraday and F&O trades</h1>
@@ -36,6 +38,7 @@ function Hero() {
         <div className="col-4 P-5">
           <img
             src="media/images/pricingEquity.svg"
+            alt="Direct mutual fund pricing"
             style={{ width: "200px" }}
           ></img>
           <h1 className="fs-4">Free direct MF</h1>

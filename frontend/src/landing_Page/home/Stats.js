@@ -34,15 +34,15 @@ function Stats() {
         <div className="col-6 p-5">
           <img
             src="\media\images\ecosystem.png"
-            alt="image for eco_Sytem"
+            alt="Zerodha product ecosystem"
             style={{ width: "90%" }}
           ></img>
 
           <div className="text-center ">
-            <a href="" className="mx-5" style={{ textDecoration: "none" }}>
+            <a href="https://zerodha.com/products/" className="mx-5" style={{ textDecoration: "none" }}>
               Explore our products<i className="fa-solid fa-arrow-right-long"></i>
             </a>
-            <a href="" style={{ textDecoration: "none" }}>
+            <a href="https://kite.zerodha.com/" style={{ textDecoration: "none" }}>
               Try Kite demo
               <i
                 className="fa-solid fa-arrow-right-long"

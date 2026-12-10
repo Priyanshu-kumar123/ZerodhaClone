@@ -47,6 +47,7 @@ app.use(
       "http://localhost:3000",
       "http://localhost:3001",
       "http://localhost:3003",
+      "http://localhost:3004",
       "https://zerodha-clone-seven-tan.vercel.app",
       "https://zerodha-clone-cd2u.vercel.app",
     ],

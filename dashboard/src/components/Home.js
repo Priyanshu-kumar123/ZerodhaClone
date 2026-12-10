@@ -8,7 +8,7 @@ const Home = () => {
   const [loading, setLoading] = useState(true);
 
   const FRONTEND_URL =
-    process.env.REACT_APP_FRONTEND_URL || "http://localhost:3000";
+    process.env.REACT_APP_FRONTEND_URL || "http://localhost:3003";
   const API_URL =
     process.env.REACT_APP_API_URL || "http://localhost:3002";
 
